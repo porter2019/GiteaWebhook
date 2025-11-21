@@ -1,0 +1,25 @@
+# Webhook 监听配置
+server:
+  host: 0.0.0.0
+  port: 5920
+  secret: gitea-webhook-secret
+
+# Bark 推送设置
+bark:
+  enable: true
+  # Bark 推送完整地址
+  url: "https://api.day.app/你的设备Key"
+  title: "Gitea 部署通知"
+
+# 仓库配置映射
+repos:
+  Repository1: #仓库名称
+    branches: #分支
+      dev: /tmp/test.sh
+      #main: /tmp/test.sh
+  Repository2:
+    branches:
+      dev: /tmp/test.sh
+      #main: /tmp/test.sh
+
+default_script: /tmp/test.sh
