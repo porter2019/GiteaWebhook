@@ -10,6 +10,7 @@ bark:
   # Bark 推送完整地址
   url: "https://api.day.app/你的设备Key"
   title: "Gitea 部署通知"
+  group: "python"
 
 # 仓库配置映射
 repos:

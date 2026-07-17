@@ -21,6 +21,7 @@ BARK_CONF = config.get("bark", {})
 BARK_ENABLED = BARK_CONF.get("enable", False)
 BARK_URL = BARK_CONF.get("url", "")
 BARK_TITLE = BARK_CONF.get("title", "Webhook 通知")
+BARK_GROUP = BARK_CONF.get("group", "python")
 
 app = Flask(__name__)
 LOG_FILE = "/data/website/api/applet/webhook/logs/webhook.log"
@@ -64,15 +65,18 @@ def send_bark(title: str, body: str):
 
 
 def _send_bark_sync(title: str, body: str):
-    """同步发送Bark通知的内部方法"""
+    """同步发送Bark通知的内部方法（POST 方式）"""
     try:
-        # URL编码处理，避免特殊字符问题
-        import urllib.parse
-        encoded_title = urllib.parse.quote(title, safe='')
-        encoded_body = urllib.parse.quote(body, safe='')
-        url = f"{BARK_URL}/{encoded_title}/{encoded_body}"
+        # 构造 POST 请求的 JSON 载荷
+        payload = {
+            "title": title,
+            "body": body,
+            "group": BARK_GROUP
+        }
         
-        response = requests.get(url, timeout=15)  # 增加超时时间
+        # 使用 json 参数会自动将字典转为 JSON 字符串，并设置 Content-Type 为 application/json
+        response = requests.post(BARK_URL, json=payload, timeout=15)  # 增加超时时间
+        
         if response.status_code == 200:
             log(f"✅ Bark通知已发送: {title}")
         else:
