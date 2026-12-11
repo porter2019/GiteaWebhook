@@ -90,3 +90,11 @@ sudo systemctl status mywebhook
 journalctl -u mywebhook -f
 # 或者直接进入logs目录查看
 ```
+
+卸载
+```
+sudo systemctl stop mywebhook
+sudo systemctl disable mywebhook
+sudo rm /etc/systemd/system/mywebhook.service
+sudo systemctl daemon-reload
+```
